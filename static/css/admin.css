@@ -1,0 +1,7 @@
+/* Dinlipi colours for the admin panel. */
+.app-sidebar, .app-sidebar .sidebar-brand { background-color: #1b4653 !important; }
+.app-sidebar .nav-link.active { background-color: #c9a227 !important; color: #12313a !important; }
+.app-sidebar .nav-link.active i { color: #12313a !important; }
+.app-main { background-color: #f7f9fa; }
+.card { border-radius: 10px; }
+#result_list thead th { background-color: #d9e3e5; }
