@@ -1,0 +1,47 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinlipi ERP · Order Management</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<section id="login">
+  <div class="art">
+    <div class="brand"><b>D</b><span>Dinlipi ERP</span></div>
+    <div>
+      <h1>Every order, every style, one view.</h1>
+      <p>Merchandising and production for Dinlipi Fashion. Track operational bulletin, purchase orders, production and documents for each style from a single progress table, and accounting for each order.</p>
+      <div class="flow"><span>Order</span><i>›</i><span>Style</span><i>›</i><span>OB</span><i>›</i><span>PO</span><i>›</i><span>Production</span><i>›</i><span>Documents</span><i>›</i><span>Accounting</span></div>
+    </div>
+    <p style="font-size:11px;opacity:.6">Order Management module</p>
+  </div>
+  <div class="form">
+    <form id="lf">
+      <h2>Sign in</h2>
+      {% if demo %}<p class="note" style="margin:0 0 18px">Demo login: <b>merchandiser</b> / <b>demo1234</b></p>{% endif %}
+      <label class="f" style="margin-bottom:12px">User name<input class="in" id="lu" value="merchandiser" autocomplete="username" required></label>
+      <label class="f" style="margin-bottom:18px">Password<input class="in" type="password" id="lp" placeholder="Password" autocomplete="current-password" required></label>
+      <button class="btn" style="width:100%;justify-content:center;min-height:38px">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="brand"><b>D</b><span>Dinlipi ERP</span></div>
+    <nav id="nav"></nav>
+    <div class="user"><div class="av" id="av">M</div><span id="un">Merchandiser</span><button id="out">Sign out</button></div>
+  </aside>
+  <div class="content">
+  <div class="sub" id="subnav"></div>
+  <main id="view"></main>
+  <footer>Dinlipi ERP · Order Management{% if demo %} · sample data · <button class="btn lk" id="reset">Reset demo data</button>{% endif %}</footer>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="toast" class="hidden"></div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
