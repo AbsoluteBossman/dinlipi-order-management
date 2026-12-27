@@ -29,6 +29,7 @@ ENFORCE_STAGE_LIMITS = os.environ.get("ENFORCE_STAGE_LIMITS", "0") == "1"
 MAX_UPLOAD_MB = 10
 
 INSTALLED_APPS = [
+    "jazzmin",  # admin panel theme, must stay above django.contrib.admin
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -81,3 +82,44 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_ROOT = BASE_DIR / "media"   # served only through logged-in download views
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Look of the admin panel (/admin/).
+JAZZMIN_SETTINGS = {
+    "site_title": "Dinlipi ERP Admin",
+    "site_header": "Dinlipi ERP",
+    "site_brand": "Dinlipi ERP",
+    "welcome_sign": "Dinlipi ERP Admin",
+    "site_logo": "img/logo.svg",
+    "login_logo": "img/logo.svg",
+    "copyright": "Dinlipi Fashion",
+    "search_model": ["orders.Order", "orders.Style"],
+    "topmenu_links": [{"name": "Open ERP", "url": "index", "new_window": False}],
+    "order_with_respect_to": [
+        "orders", "orders.order", "orders.style", "orders.operation", "orders.poline",
+        "orders.productionentry", "orders.styledocument", "orders.accountentry",
+        "orders.buyer", "orders.employee", "orders.accounthead", "auth",
+    ],
+    "icons": {
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+        "orders.order": "fas fa-clipboard-list",
+        "orders.style": "fas fa-tshirt",
+        "orders.operation": "fas fa-cogs",
+        "orders.poline": "fas fa-file-invoice",
+        "orders.productionentry": "fas fa-industry",
+        "orders.styledocument": "fas fa-folder-open",
+        "orders.accountentry": "fas fa-money-bill-wave",
+        "orders.buyer": "fas fa-handshake",
+        "orders.employee": "fas fa-id-badge",
+        "orders.accounthead": "fas fa-book",
+    },
+    "custom_css": "css/admin.css",
+    "use_google_fonts_cdn": False,
+    "show_ui_builder": False,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "primary": "#2d7d93",
+    "sidebar_theme": "dark",
+    "navbar_fixed": True,
+}
