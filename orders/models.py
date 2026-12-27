@@ -151,6 +151,7 @@ class POLine(models.Model):
 
     class Meta:
         ordering = ["position", "id"]
+        verbose_name = "PO line"
 
 
 class ProductionEntry(models.Model):
@@ -163,6 +164,7 @@ class ProductionEntry(models.Model):
 
     class Meta:
         ordering = ["id"]
+        verbose_name_plural = "production entries"
 
 
 class PayLine(models.Model):
